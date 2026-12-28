@@ -25,6 +25,8 @@ categories:
     semver-increment: patch
     when:
       labels: [patch]
+  - type: version-resolver
+    semver-increment: patch
 template: |
   ## Changes
   $CHANGES

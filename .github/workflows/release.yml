@@ -35,4 +35,30 @@ jobs:
       - name: Upload zip to release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "$GITHUB_REF_NAME" apps/meters_to_ha/MetersToHA.zip --clobber
+        run: |
+          set -euo pipefail
+          tag="$GITHUB_REF_NAME"
+          backup_dir="$(mktemp -d)"
+          backup_path=""
+          existing_asset="$(gh release view "$tag" --json assets --jq '.assets[] | select(.name == "MetersToHA.zip") | .name')"
+
+          if [[ -n "$existing_asset" ]]; then
+            gh release download "$tag" --pattern MetersToHA.zip --dir "$backup_dir"
+            backup_path="$backup_dir/MetersToHA.zip"
+          fi
+
+          if gh release upload "$tag" apps/meters_to_ha/MetersToHA.zip --clobber; then
+            exit 0
+          else
+            upload_status=$?
+          fi
+
+          if [[ -n "$backup_path" ]]; then
+            if gh release upload "$tag" "$backup_path" --clobber; then
+              echo "::warning::New zip upload failed; restored the previous release asset."
+            else
+              echo "::error::New zip upload and previous asset restoration both failed; backup remains at $backup_path."
+            fi
+          fi
+
+          exit "$upload_status"
