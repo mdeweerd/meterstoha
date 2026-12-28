@@ -7,6 +7,8 @@ on:
 jobs:
   pre-commit:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     env:
       RAW_LOG: pre-commit.log
       CS_XML: pre-commit.xml
@@ -14,6 +16,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install cppcheck
         if: false
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v6
         if: false
         with:
