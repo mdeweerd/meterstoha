@@ -35,11 +35,6 @@ jobs:
           ENDPOINT="https://api.mistral.ai/v1/chat/completions"
           MARKER="AI Analysis"
 
-          if [ -z "${MISTRAL_API_KEY:-}" ]; then
-              echo "::error::The MISTRAL_API_KEY repository secret is not set"
-              exit 1
-          fi
-
           NUMBER=$(jq -r '.issue.number // .pull_request.number' "${EVENT}")
           TITLE=$(jq -r '.issue.title // .pull_request.title' "${EVENT}")
           BODY=$(jq -r '.issue.body // .pull_request.body // ""' "${EVENT}")
@@ -51,6 +46,11 @@ jobs:
           if [ "${KIND}" = "pull_request" ] && [[ "${AUTHOR}" == *'[bot]' ]]; then
               echo "Pull request by ${AUTHOR}: bot author, no analysis."
               exit 0
+          fi
+
+          if [ -z "${MISTRAL_API_KEY:-}" ]; then
+              echo "::error::The MISTRAL_API_KEY repository secret is not set"
+              exit 1
           fi
 
           if [ "${KIND}" = "pull_request" ]; then
