@@ -1,23 +1,32 @@
 ---
 name-template: "v$RESOLVED_VERSION :1234:"
 tag-template: v$RESOLVED_VERSION
-change-template: "- #$NUMBER $TITLE @$AUTHOR"
+change-template: "- $CHANGE_REFERENCE $CHANGE_TITLE @$CHANGE_AUTHOR"
 sort-direction: ascending
 categories:
   - title: 🚀 Features
-    labels: [feature, enhancement]
+    when:
+      labels: [feature, enhancement]
   - title: ":bug: Bug Fixes"
-    labels: [fix, bugfix, bug]
+    when:
+      labels: [fix, bugfix, bug]
   - title: 🧰 Maintenance
-    label: chore
-version-resolver:
-  major:
-    labels: [major]
-  minor:
-    labels: [minor]
-  patch:
-    labels: [patch]
-  default: patch
+    when:
+      labels: [chore]
+  - type: version-resolver
+    semver-increment: major
+    when:
+      labels: [major]
+  - type: version-resolver
+    semver-increment: minor
+    when:
+      labels: [minor]
+  - type: version-resolver
+    semver-increment: patch
+    when:
+      labels: [patch]
+  - type: version-resolver
+    semver-increment: patch
 template: |
   ## Changes
   $CHANGES

@@ -63,7 +63,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run Hadolint
-        uses: brpaz/hadolint-action@v1.5.0
+        uses: brpaz/hadolint-action@c27bd9edc1e95eed30474db8f295ff5807ebca14  # v1.5.0
         with:
           dockerfile: "./${{ needs.information.outputs.target }}/Dockerfile"
 
@@ -95,7 +95,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run Shellcheck
-        uses: ludeeus/action-shellcheck@2.0.0
+        uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38  # 2.0.0
         env:
           SHELLCHECK_OPTS: -s bash
 
@@ -119,7 +119,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run Prettier
-        uses: creyD/prettier_action@v4.6
+        uses: creyD/prettier_action@8c18391fdc98ed0d884c6345f03975edac71b8f0  # v4.6
         with:
           prettier_options: --check **/*.{json,js,md,yaml}
         env:
@@ -135,6 +135,8 @@ jobs:
           persist-credentials: false
       - name: Run zizmor
         uses: zizmorcore/zizmor-action@192e21d79ab29983730a13d1382995c2307fbcaa  # v0.5.7
+        with:
+          advanced-security: false
 
   dependency-review:
     name: Dependency review
