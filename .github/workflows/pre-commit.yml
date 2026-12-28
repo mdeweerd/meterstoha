@@ -15,10 +15,10 @@ jobs:
     steps:
       - run: sudo apt-get update && sudo apt-get install cppcheck
         if: false
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         if: false
         with:
           cache: pip
@@ -36,7 +36,7 @@ jobs:
           pre-commit gc
           pre-commit run --show-diff-on-failure --color=always --all-files | tee ${RAW_LOG}
       - name: Convert Raw Log to Checkstyle format (launch action)
-        uses: mdeweerd/logToCheckStyle@5a466cb3f2cf9dd5f5417c7453f97594d13f23bd  # v2026.7.1
+        uses: mdeweerd/logToCheckStyle@b74819f11580d6f201df20f2df04056c3e3356d6  # v2026.11.1
         if: ${{ failure() }}
         with:
           in: ${{ env.RAW_LOG }}
