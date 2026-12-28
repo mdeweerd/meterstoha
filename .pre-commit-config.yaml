@@ -24,7 +24,7 @@ repos:
           - mdformat-beautysh
           - mdformat-config
           - mdformat-gfm
-          - setuptools==83.0.0
+          - setuptools==84.2.1
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # v6.0.0
     hooks:
@@ -52,8 +52,8 @@ repos:
         args:
           # order of keys in manifest.json is "special"
           - --no-sort-keys
-  - repo: https://github.com/pre-commit/mirrors-prettier
-    rev: ffb6a759a979008c0e6dff86e39f4745a2d9eac4  # v3.1.0
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: 95bfc3e4fe1aaeb838617a6f0c949684b2b84e91  # v3.10.3
     hooks:
       - id: prettier
   - repo: https://github.com/adrienverge/yamllint.git
@@ -65,21 +65,21 @@ repos:
           - -d
           - "{extends: relaxed, rules: {line-length: {max: 90}}}"
   - repo: https://github.com/asottile/pyupgrade
-    rev: 75992aaa40730136014f34227e0135f63fc951b4  # v3.21.2
+    rev: f22ea0651f4355c655cc581f67813c991c74a312  # v3.22.0
     hooks:
       - id: pyupgrade
   - repo: https://github.com/psf/black
-    rev: 87928e6d6761a4a6d22250e1fee5601b3998086e  # 26.5.1
+    rev: d90b523343f036139c25bec90a5f3cc13945b33f  # 26.12.0
     hooks:
       - id: black
         args:
           - --safe
           - --quiet
           - -l 79
-  - repo: https://github.com/Lucas-C/pre-commit-hooks-bandit
-    rev: be256dab724687e8c3d7d6f52c1b263e2de6d439  # v1.0.6
+  - repo: https://github.com/PyCQA/bandit
+    rev: 92ae8b82fb422a639f0ed8d99e96cea769594e08  # 1.9.4
     hooks:
-      - id: python-bandit-vulnerability-check
+      - id: bandit
         args: [--skip, "B105,B110,B311,B404,B603", --recursive, apps]
   - repo: https://github.com/PyCQA/autoflake
     rev: 6d9dd2716540ab776f29c7b896cd3052ef4619b2  # v2.4.0
@@ -91,28 +91,28 @@ repos:
           - --expand-star-imports
           - .
   - repo: https://github.com/PyCQA/flake8
-    rev: d93590f5be797aabb60e3b09f2f52dddb02f349f  # 7.3.0
+    rev: 1c7fec1973ed3a7c192dbe1e96906fbbd1dbe49e  # 7.5.0
     hooks:
       - id: flake8
         additional_dependencies:
           # - pyproject-flake8>=7.0.0  # force in hook
-          - flake8-bugbear>=25.11.29
+          - flake8-bugbear>=26.12.21
           - flake8-comprehensions>=3.17.0
           - flake8_2020>=1.8.1
           - mccabe
-          - pycodestyle>=2.14.0
-          - pyflakes>=3.4.0
+          - pycodestyle>=2.15.0
+          - pyflakes>=4.1.0
   - repo: https://github.com/PyCQA/isort
-    rev: a333737ed43df02b18e6c95477ea1b285b3de15a  # 8.0.1
+    rev: 9f905615631c545f5aea2516508109350d1d2f7d  # 9.0.2
     hooks:
       - id: isort
   - repo: https://github.com/codespell-project/codespell
-    rev: 2ccb47ff45ad361a21071a7eedda4c37e6ae8c5a  # v2.4.2
+    rev: 57b21406f092110c18776e39b0bda50d37c945c8  # v2.4.3
     hooks:
       - id: codespell
         exclude: (\.md|apps.yaml|translations/.*.yaml)$
   - repo: https://github.com/pylint-dev/pylint
-    rev: 8a396357098337ba8be714fffdf2d00947a9778c  # v4.0.6
+    rev: 792624184eed50eeaac18dd8f06c827a437df50f  # v4.2.1
     hooks:
       - id: pylint
         # exclude: ^$
@@ -126,7 +126,7 @@ repos:
         args:
           - --reports=no
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: 41e691678310dfd3833f7ab4e180ddb014310356  # v2.3.0
+    rev: 43728187883193f21b390f1d150b9e4c032f167a  # v2.5.0
     hooks:
       - id: mypy
         args:
@@ -153,7 +153,7 @@ repos:
         # additional_dependencies:
         #   - setuptools
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: 745eface02aef23e168a8afb6b5737818efbea95  # v0.11.0.1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda  # v0.12.0.1
     hooks:
       - id: shellcheck
         files: ^[^\.].*\.sh$
