@@ -8,6 +8,10 @@ on:
   pull_request:
     types: [opened, reopened, synchronize]
 
+  permissions:
+    contents: write
+    pull-requests: write
+
 jobs:
   update_release_draft:
     name: Update release draft
@@ -18,8 +22,6 @@ jobs:
         with:
           fetch-depth: 0
       - name: Create Release
-        uses: release-drafter/release-drafter@v7
-        with:
-          disable-releaser: github.ref != 'refs/heads/meters-to-ha'
+        uses: release-drafter/release-drafter@v8
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

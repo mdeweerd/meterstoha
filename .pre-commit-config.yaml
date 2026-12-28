@@ -81,10 +81,10 @@ repos:
     hooks:
       - id: python-bandit-vulnerability-check
         args: [--skip, "B105,B110,B311,B404,B603", --recursive, apps]
-  - repo: https://github.com/fsouza/autoflake8
-    rev: c1d5e997827b2b52225adf965bbf3cd545465d1e  # v0.4.1
+  - repo: https://github.com/PyCQA/autoflake
+    rev: 6d9dd2716540ab776f29c7b896cd3052ef4619b2  # v2.4.0
     hooks:
-      - id: autoflake8
+      - id: autoflake
         args:
           - -i
           - -r
