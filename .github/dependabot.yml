@@ -10,29 +10,39 @@ updates:
   - package-ecosystem: "pip"
     directory: "/"
     patterns: ["*"]
+    cooldown:
+      default-days: 7
     #patterns: ["nginx", "redis", "postgres"]
     multi-ecosystem-group: "infrastructure"
 
   - package-ecosystem: "pre-commit"
     directory: "/"
     patterns: ["*"]
+    cooldown:
+      default-days: 7
     #patterns: ["nginx", "redis", "postgres"]
     multi-ecosystem-group: "infrastructure"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     patterns: ["*"]
+    cooldown:
+      default-days: 7
     #patterns: ["aws", "terraform-*"]
     multi-ecosystem-group: "infrastructure"
 
   - package-ecosystem: "docker"
     directory: "/"
     patterns: ["*"]
+    cooldown:
+      default-days: 7
     #patterns: ["nginx", "redis", "postgres"]
     multi-ecosystem-group: "infrastructure"
 
   - package-ecosystem: "docker-compose"
     directory: "/"
     patterns: ["*"]
+    cooldown:
+      default-days: 7
     #patterns: ["nginx", "redis", "postgres"]
     multi-ecosystem-group: "infrastructure"

@@ -10,27 +10,29 @@ jobs:
   release_zip_file:
     name: Prepare release asset
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0  # v7.0.0
+        with:
+          persist-credentials: false
 
       - name: Get version
         id: version
-        uses: home-assistant/actions/helpers/version@meters-to-ha
+        uses: home-assistant/actions/helpers/version@9e9565e68f5a70d874202871f4c4064d23814235  # master
       - name: Set version number
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.version }}
         run: >-
           python3
           ${{ github.workspace }}/.github/scripts/update_hacs_manifest.py
-          --version ${{ steps.version.outputs.version }}
+          --version "$RELEASE_VERSION"
       - name: Create zip
         run: |
           cd apps/meters_to_ha
           zip MetersToHA.zip -r ./
       - name: Upload zip to release
-        uses: svenstaro/upload-release-action@2.11.5
-        with:
-          repo_token: ${{ secrets.GITHUB_TOKEN }}
-          file: ./apps/meters_to_ha/MetersToHA.zip
-          asset_name: MetersToHA.zip
-          tag: ${{ github.ref }}
-          overwrite: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$GITHUB_REF_NAME" apps/meters_to_ha/MetersToHA.zip --clobber
