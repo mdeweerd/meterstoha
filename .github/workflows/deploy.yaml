@@ -111,7 +111,7 @@ jobs:
       packages: write
     steps:
       - name: Publish multi-arch manifest
-        uses: home-assistant/builder/actions/publish-multi-arch-manifest@148e2a7fba10b3ae862de301728342db791f7b82
+        uses: home-assistant/builder/actions/publish-multi-arch-manifest@89e800ab2f12143ca2385362db8a902f795c7e30
         with:
           architectures: ${{ needs.prepare.outputs.architectures }}
           container-registry-password: ${{ secrets.GITHUB_TOKEN }}
